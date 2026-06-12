@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lovely Lens - Nosso Amor 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #070304; /* Tom de preto levemente avermelhado de fundo */
+            --text-muted: #b5a6a9;
+            --romantic-red: #ff4d6d;
+            --romantic-pink: #ff85a1;
+            --glass-bg: rgba(255, 240, 242, 0.04);
+            --glass-border: rgba(255, 133, 161, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Montserrat', sans-serif;
+            color: #ffffff;
+            overflow-x: hidden;
+            padding-bottom: 140px;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* --- BACKGROUND ROMÂNTICO (AURORA DE LUZES DIFUSAS) --- */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 77, 109, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+        body::before { top: -80px; left: -50px; }
+        body::after { bottom: 50px; right: -80px; background: radial-gradient(circle, rgba(255, 133, 161, 0.08) 0%, rgba(0,0,0,0) 70%); }
+
+        /* --- OVERLAY DE ENTRADA CINEMATOGRÁFICO --- */
+        #overlay {
+            position: fixed; inset: 0; background: var(--bg-dark);
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 3000; transition: all 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .btn-abrir {
+            padding: 16px 45px; border: 1px solid rgba(255, 133, 161, 0.3); 
+            background: transparent; color: white; border-radius: 40px; 
+            font-weight: 300; text-transform: uppercase; letter-spacing: 4px;
+            cursor: pointer; font-size: 0.75rem;
+            animation: pulsar 2.5s infinite ease-in-out;
+            transition: all 0.4s;
+        }
+        .btn-abrir:hover {
+            background: var(--romantic-red); color: #ffffff; border-color: var(--romantic-red); box-shadow: 0 0 25px rgba(255, 77, 109, 0.5);
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); border-color: rgba(255, 133, 161, 0.3); box-shadow: 0 0 0px rgba(255, 77, 109, 0); }
+            50% { transform: scale(1.03); border-color: rgba(255, 77, 109, 0.6); box-shadow: 0 0 15px rgba(255, 77, 109, 0.2); }
+            100% { transform: scale(1); border-color: rgba(255, 133, 161, 0.3); box-shadow: 0 0 0px rgba(255, 77, 109, 0); }
+        }
+
+        /* --- CARROSSEL ESTILO GLASSMOLD ROMÂNTICO --- */
+        .carousel-container {
+            width: 88%; max-width: 390px;
+            margin: 40px auto 20px; padding: 8px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.8), inset 0 0 15px rgba(255, 133, 161, 0.05);
+            transform: translateY(40px); opacity: 0;
+            transition: all 1.4s cubic-bezier(0.25, 1, 0.5, 1) 0.2s;
+        }
+        
+        .carousel { 
+            width: 100%; 
+            height: 54vh;
+            overflow-x: auto;
+            overflow-y: hidden;
+            display: flex;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            border-radius: 14px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .carousel::-webkit-scrollbar { display: none; }
+        .carousel { -ms-overflow-style: none; scrollbar-width: none; }
+        .carousel img { width: 100%; height: 100%; object-fit: cover; flex-shrink: 0; scroll-snap-align: start; }
+
+        /* Dots Românticos */
+        .carousel-dots {
+            display: flex; justify-content: center; gap: 6px; margin-bottom: 35px;
+            transform: translateY(20px); opacity: 0;
+            transition: all 1.4s cubic-bezier(0.25, 1, 0.5, 1) 0.4s;
+        }
+        .dot { width: 5px; height: 5px; background: rgba(255,255,255,0.2); border-radius: 50%; transition: all 0.4s; }
+        .dot.active { background: var(--romantic-pink); transform: scale(1.4); width: 14px; border-radius: 4px; }
+
+        /* --- SEÇÃO DE TEXTOS --- */
+        .playlist-info-section { 
+            text-align: center; padding: 0 24px 35px;
+            transform: translateY(20px); opacity: 0;
+            transition: all 1.4s cubic-bezier(0.25, 1, 0.5, 1) 0.5s;
+        }
+        .playlist-title { font-size: 1.6rem; font-weight: 300; letter-spacing: 3px; margin-bottom: 4px; color: #ffffff; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+
+        /* --- CARTA EM DEGRADÊ SUAVE --- */
+        .lyrics-section { 
+            max-width: 460px; margin: 0 auto; padding: 0 28px; text-align: left; 
+            transform: translateY(20px); opacity: 0;
+            transition: all 1.4s cubic-bezier(0.25, 1, 0.5, 1) 0.7s;
+        }
+        .letter { 
+            font-size: 0.95rem; font-weight: 300; line-height: 1.95; 
+            white-space: pre-line; color: #e8e2e3; letter-spacing: 0.6px; 
+        }
+        .signature { 
+            margin-top: 45px; display: block; font-size: 1.1rem; font-weight: 400; 
+            color: var(--romantic-pink); border-top: 1px solid rgba(255, 133, 161, 0.15); 
+            padding-top: 25px; line-height: 1.6; text-transform: uppercase; letter-spacing: 4px; 
+            text-shadow: 0 0 10px rgba(255, 133, 161, 0.2);
+        }
+
+        /* --- PLAYER PREMIUM GLASS-ROMANCE --- */
+        .spotify-player {
+            position: fixed; bottom: 25px; width: 90%; max-width: 410px; height: 66px;
+            background: rgba(18, 13, 14, 0.8);
+            border: 1px solid rgba(255, 133, 161, 0.12);
+            backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px);
+            border-radius: 16px;
+            display: none; flex-direction: column; justify-content: center;
+            padding: 0 16px; z-index: 2000; 
+            box-shadow: 0 20px 45px rgba(0,0,0,0.7);
+            left: 50%; transform: translateX(-50%) translateY(50px);
+            opacity: 0; transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1), opacity 1.2s;
+        }
+        .player-row { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+        .player-left { display: flex; align-items: center; max-width: 65%; }
+        .album-art { width: 42px; height: 42px; border-radius: 8px; background: url('ft.jpeg') center/cover; margin-right: 14px; flex-shrink: 0; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+        .track-info { overflow: hidden; white-space: nowrap; }
+        .track-name { font-size: 0.85rem; font-weight: 600; color: #ffffff; margin-bottom: 2px; text-overflow: ellipsis; overflow: hidden; }
+        .artist-name { font-size: 0.72rem; color: var(--text-muted); text-overflow: ellipsis; overflow: hidden; letter-spacing: 0.3px; }
+        
+        .player-controls { display: flex; align-items: center; gap: 20px; color: #ffffff; }
+        .player-controls i { cursor: pointer; font-size: 1.05rem; transition: all 0.2s; }
+        .player-controls .fa-heart { color: #ffffff; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .player-controls .fa-heart.active { color: var(--romantic-red); transform: scale(1.15); text-shadow: 0 0 15px rgba(255,77,109,0.5); animation: coracaoBatendo 1.2s infinite alternate ease-in-out; }
+        .player-controls .icon-secondary { color: var(--text-muted); font-size: 0.9rem; }
+
+        .progress-container { width: 100%; height: 2px; background: rgba(255,255,255,0.06); position: absolute; bottom: 0; left: 0; border-radius: 0 0 16px 16px; overflow: hidden; }
+        .progress-bar { width: 0%; height: 100%; background: linear-gradient(to right, #ffffff, var(--romantic-pink)); transition: width 0.1s linear; }
+
+        @keyframes coracaoBatendo {
+            0% { transform: scale(1.15); }
+            100% { transform: scale(1.3); }
+        }
+
+        /* --- CHUVA DE ELEMENTOS COM RELEVOS CINEMATOGRÁFICOS --- */
+        .petala { position: fixed; top: -10%; z-index: 1; animation: queda linear forwards; pointer-events: none; }
+        @keyframes queda { to { transform: translateY(110vh) rotate(210deg); } }
+
+        /* Estado ativo para animações de fade-in */
+        .appear { transform: translateY(0) !important; opacity: 1 !important; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="btn-abrir" onclick="startExperience()">Entrar</button>
+    </div>
+
+    <div class="carousel-container" id="anim-carousel">
+        <div class="carousel" id="carouselMobile">
+            <img src="ft.jpeg">
+            <img src="ft1.jpeg">
+            <img src="ft2.jpeg">
+            <img src="ft3.jpeg">
+            <img src="ft4.jpeg">
+            <img src="ft5.jpeg">
+            <img src="ft6.jpeg">
+            <img src="ft7.jpg">
+        </div>
+    </div>
+
+    <div class="carousel-dots" id="anim-dots">
+        <div class="dot active"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+
+    <div class="playlist-info-section" id="anim-title">
+        <div class="playlist-title">Feliz Dia dos Namorados</div>
+    </div>
+
+    <div class="lyrics-section" id="anim-letter">
+       <div class="letter">
+            Princesa
+
+            Hoje é <strong>Dia dos Namorados</strong>, e eu não poderia deixar essa data passar sem te dizer algumas coisas que talvez você já saiba, mas que merecem ser lembradas.
+
+            A vida tem dessas surpresas que a gente não consegue explicar. Se alguém me dissesse há algum tempo que eu sentiria falta de conversar com alguém, de querer saber se dormiu bem, como foi seu dia ou simplesmente ouvir sua voz, eu provavelmente não acreditaria. Mas <strong>você apareceu e mudou isso</strong>.
+
+            O que eu sinto por você não está nas grandes declarações, mas <strong>nos pequenos detalhes</strong>. Está na vontade de te ver feliz, na preocupação quando algo não parece bem, na alegria quando recebo uma mensagem sua e na <strong>paz que sinto quando conversamos</strong>.
+
+            Você se tornou alguém muito especial para mim, e eu sou grato por cada conversa, cada risada e cada momento compartilhado até aqui. Talvez o mais bonito seja que tudo isso aconteceu de forma tão natural, sem pressa, exatamente do jeito que as coisas que realmente valem a pena costumam acontecer.
+
+            <strong>Essa semana que passei ao seu lado, e o beijo de sábado</strong>, só me deram ainda mais certeza de que eu quero você na minha vida. Me deram a certeza de que você vale a pena, de que a espera faz sentido se, no final, for para ter você comigo.
+
+            Você foi <strong>uma das melhores surpresas que a vida me trouxe</strong>. Daquelas que chegam sem avisar e, aos poucos, passam a fazer parte dos nossos pensamentos, da nossa rotina e dos nossos planos.
+
+            Neste Dia dos Namorados, quero que você saiba que continuo aqui, admirando a <strong>mulher incrível que você é</strong>, respeitando seu tempo e torcendo para que a vida nos permita viver cada vez mais momentos juntos.
+
+            E se eu pudesse escolher um presente para hoje, não seria nada material. Seria apenas poder <strong>te dar um abraço demorado</strong>, daqueles que fazem o mundo parar por alguns segundos, e dizer pessoalmente o quanto você é importante para mim.
+
+            Feliz Dia dos Namorados, princesa. 🤍
+
+            E, entre todos os lugares em que eu gostaria de estar hoje, o meu preferido seria <strong>qualquer lugar onde você estivesse</strong>.
+
+            <span class="signature">
+               TE AMO!
+            </span>
+        </div>
+    </div>
+
+    <div class="spotify-player" id="player">
+        <div class="player-row">
+            <div class="player-left">
+                <div class="album-art"></div>
+                <div class="track-info">
+                    <div class="track-name">Tanto</div>
+                    <div class="artist-name">Seu Desejo</div>
+                </div>
+            </div>
+            <div class="player-controls">
+                <i class="fa-solid fa-laptop-medical icon-secondary"></i>
+                <i class="fa-solid fa-heart" id="heart-btn"></i>
+                <i class="fa-solid fa-pause" id="play-btn" onclick="togglePlay()"></i>
+            </div>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </div>
+
+    <audio id="musica" loop>
+        <source src="tanto.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const musica = document.getElementById('musica');
+        const playBtn = document.getElementById('play-btn');
+        const heartBtn = document.getElementById('heart-btn');
+        const progressBar = document.getElementById('progress');
+        const carousel = document.getElementById('carouselMobile');
+        const dots = document.querySelectorAll('.dot');
+        const player = document.getElementById('player');
+
+        function startExperience() {
+            musica.play();
+            
+            player.style.display = 'flex';
+            setTimeout(() => {
+                player.style.transform = 'translateX(-50%) translateY(0)';
+                player.style.opacity = '1';
+            }, 100);
+
+            // Revelação em cascata elegante
+            document.getElementById('anim-carousel').classList.add('appear');
+            document.getElementById('anim-dots').classList.add('appear');
+            document.getElementById('anim-title').classList.add('appear');
+            document.getElementById('anim-letter').classList.add('appear');
+
+            const overlay = document.getElementById('overlay');
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.style.display = 'none', 1500);
+            
+            // Loop gerador de chuva romântica
+            setInterval(criarPetala, 500);
+            
+            musica.addEventListener('timeupdate', () => {
+                const percentage = (musica.currentTime / musica.duration) * 100;
+                progressBar.style.width = percentage + '%';
+            });
+
+            let autoScroll = setInterval(() => {
+                const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+                if (carousel.scrollLeft >= (maxScroll - 10)) {
+                    carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                } else {
+                    carousel.scrollTo({ left: carousel.scrollLeft + carousel.clientWidth, behavior: 'smooth' });
+                }
+            }, 4000);
+
+            carousel.addEventListener('touchstart', () => clearInterval(autoScroll));
+        }
+
+        carousel.addEventListener('scroll', () => {
+            const index = Math.round(carousel.scrollLeft / carousel.clientWidth);
+            dots.forEach(dot => dot.classList.remove('active'));
+            if(dots[index]) dots[index].classList.add('active');
+        });
+
+        function togglePlay() {
+            if (musica.paused) {
+                musica.play();
+                playBtn.className = "fa-solid fa-pause";
+            } else {
+                musica.pause();
+                playBtn.className = "fa-solid fa-play";
+            }
+        }
+
+        heartBtn.addEventListener('click', () => {
+            heartBtn.classList.toggle('active');
+        });
+
+        function criarPetala() {
+            const elementos = ['❤️', '🤍', '✨', '🌹'];
+            const p = document.createElement('div');
+            p.classList.add('petala');
+            p.innerHTML = elementos[Math.floor(Math.random() * elementos.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            
+            // Cria tamanhos aleatórios para dar profundidade tridimensional
+            const tamanho = (Math.random() * 14 + 8);
+            p.style.fontSize = tamanho + 'px';
+            
+            // Se o elemento for menor, ganha um desfoque simulando estar no fundo
+            if(tamanho < 11) {
+                p.style.filter = 'blur(1.5px)';
+                p.style.opacity = Math.random() * 0.3;
+            } else {
+                p.style.opacity = Math.random() * 0.5;
+            }
+            
+            p.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 8000);
+        }
+    </script>
+</body>
+</html>
